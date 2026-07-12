@@ -1,0 +1,23 @@
+# Secrets & local config
+.env
+config.py
+
+# Runtime temp files
+temp/*
+!temp/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

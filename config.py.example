@@ -1,0 +1,52 @@
+"""
+Bot configuration.
+
+Setup:
+    1. Copy this file to config.py:
+           cp config.py.example config.py
+    2. Create a .env file (see .env.example) and fill in your real
+       BOT_TOKEN / CHANNEL_ID / JOIN_LINK there. config.py reads them
+       from the environment, so you normally never need to edit this
+       file itself or put secrets in it.
+
+config.py is safe to commit (no secrets live here).
+.env is where your real secrets go, and it is git-ignored.
+"""
+
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+def _get_env(name: str, default: str | None = None, required: bool = False) -> str:
+    value = os.getenv(name, default)
+    if required and not value:
+        raise RuntimeError(
+            f"Missing required environment variable: {name}. "
+            "Did you create a .env file? See .env.example."
+        )
+    return value
+
+
+# --- Telegram ---------------------------------------------------------
+BOT_TOKEN: str = _get_env("BOT_TOKEN", required=True)
+
+# Numeric ID of the channel users must be subscribed to (e.g. -1001234567890)
+CHANNEL_ID: int = int(_get_env("CHANNEL_ID", required=True))
+
+# Public invite link shown on the "Join Channel" button
+JOIN_LINK: str = _get_env("JOIN_LINK", required=True)
+
+# --- File handling -----------------------------------------------------
+TEMP_DIR: str = _get_env("TEMP_DIR", default="temp")
+
+# Telegram bots can only download files up to 20 MB via the Bot API
+MAX_FILE_SIZE: int = int(_get_env("MAX_FILE_SIZE", default=str(20 * 1024 * 1024)))
+
+# Seconds to wait before killing a stuck ffmpeg/Pillow conversion
+CONVERSION_TIMEOUT: int = int(_get_env("CONVERSION_TIMEOUT", default="120"))
+
+# --- Logging -------------------------------------------------------------
+LOG_LEVEL: str = _get_env("LOG_LEVEL", default="INFO")
